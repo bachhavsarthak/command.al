@@ -1,0 +1,75 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>JQuery Mobile Demo</title> 
+<!-- Link jQuery Mobile CSS --> 
+<link rel="stylesheet" 
+href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" /> 
+<!-- Link jQuery and jQuery Mobile JS --> 
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"></script> 
+<script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile
+1.4.5.min.js"></script> 
+</head> 
+<body> 
+<div data-role="page" id="home"> 
+<div data-role="header"> 
+<h1>Welcome</h1> 
+</div> 
+<div data-role="content"> 
+<p>Hello! This is a simple jQuery Mobile Website.</p> 
+<a href="login_register.html" class="ui-btn ui-btn-b">Login / 
+Register</a> 
+</div> 
+<div data-role="footer"> 
+<h4>© JQuery Mobile Demo</h4> 
+</div> 
+</div> 
+</body> 
+</html>
+
+
+
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Registered Users List</title> 
+ 
+    <style> 
+        body { font-family: Arial; width: 400px; margin: auto; margin-top: 
+50px; } 
+        table { width: 100%; border-collapse: collapse; } 
+        th, td { border: 1px solid black; padding: 8px; text-align: left; } 
+        h2 { text-align: center; } 
+    </style> 
+</head> 
+ 
+<body> 
+ 
+<h2>Registered Users</h2> 
+ 
+<table> 
+    <thead> 
+        <tr> 
+            <th>Name</th><th>Email</th><th>Password</th> 
+        </tr> 
+    </thead> 
+    <tbody id="dataList"></tbody> 
+</table> 
+ 
+<br> 
+<a href="register.html">Back to Registration</a> 
+ 
+<script> 
+    let users = JSON.parse(localStorage.getItem("userData")) || []; 
+    let tableBody = document.getElementById("dataList"); 
+ 
+    users.forEach(user => { 
+        tableBody.innerHTML += `<tr> 
+            <td>${user.name}</td> 
+<td>${user.email}</td> 
+<td>${user.password}</td> 
+</tr>`; 
+}); 
+</script> 
+</body> 
+</html>
